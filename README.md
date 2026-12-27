@@ -26,7 +26,7 @@ Mobile application for scanning and analyzing food products with a **determinist
 | **Repository Structure & Docs** | ✅ Done | Clean monorepo (`backend/`, `mobile/`, `docs/`), unified `.gitignore`, `.editorconfig`, `main` + `develop` branches |
 | **Database Schema (MySQL 8.4)** | ✅ Done | 10 domain models matching Figure 2, `AppDbContext`, native JSON columns, `InitialCreate` migration applied & verified in MySQL Workbench |
 | **FR01 — Auth Backend + Swagger UI** | ✅ Done | JWT auth, PBKDF2 password hashing, `register`, `login`, `forgot-password`, `me`, `profile`, `password`, `account`, `/api/health`, Swagger UI at `/swagger` — **tested end-to-end against MySQL** |
-| **Mobile Navigation & 15 Screen Skeletons** | ⏳ Next | Install React Navigation, `AsyncStorage`, `expo-camera`, theme tokens, `AuthContext`, and all 15 screen placeholders |
+| **Mobile Navigation & 15 Screen Skeletons** | ✅ Done | React Navigation v7 (AuthStack + Bottom Tabs + MainStack), `AsyncStorage`, `expo-camera` config, theme tokens, responsive helpers, `AuthContext` wired to FR01 backend, all 15 screens mapped to Figure 3 — **Android bundle verified** |
 | **FR04–FR06 — Scan, Product Sheet & Score** | ⏳ Planned | Open Food Facts proxy, deterministic `CalculateurScore`, barcode scanner, manual fallback |
 | **FR11 — History & Offline Cache** | ⏳ Planned | Save scans to MySQL + `AsyncStorage`, searchable offline history |
 | **FR02 / FR13 — Preferences & Profile** | ⏳ Planned | Language (`fr`/`en`/`ar`), diet, allergens, clear cache, delete account |
@@ -56,8 +56,8 @@ All **`Essentielle`** features are built before **`Secondaire`** features:
 ### Phase 1 — Foundations & Auth *(Week 1)*
 1. Repo setup, MySQL schema & domain models *(done ✅)*
 2. **FR01** Auth backend + Swagger UI *(done ✅ — Zouhair)*
-3. Mobile navigation, theme tokens, `AuthContext` & **15 screen placeholders** *(next — includes `Mot de passe oublié` as the 15th screen + Figure 3 flow)*
-4. **FR03** Dashboard skeleton *(Zouhair)*
+3. Mobile navigation, theme tokens, `AuthContext` & **15 screen placeholders** *(done ✅ — includes `Mot de passe oublié` as the 15th screen + Figure 3 flow)*
+4. **FR03** Dashboard skeleton *(done ✅ — Zouhair)*
 
 ### Phase 2 — Scan, Product Sheet, Score & History *(Week 2)*
 5. **FR04** Barcode scan (`expo-camera`) + manual entry + name search + backend Open Food Facts proxy with custom `User-Agent` & MySQL cache *(Ismail)*
