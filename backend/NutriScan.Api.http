@@ -1,4 +1,37 @@
 @NutriScan_Api_HostAddress = http://localhost:5080
+@token = PASTE_JWT_TOKEN_HERE
 
+### Health check (includes MySQL connectivity)
 GET {{NutriScan_Api_HostAddress}}/api/health
 Accept: application/json
+
+### Register a new user
+POST {{NutriScan_Api_HostAddress}}/api/auth/register
+Content-Type: application/json
+
+{
+  "nom": "Test User",
+  "email": "test@nutriscan.local",
+  "motDePasse": "ChangeMe123!"
+}
+
+### Login
+POST {{NutriScan_Api_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "test@nutriscan.local",
+  "motDePasse": "ChangeMe123!"
+}
+
+### Get current user (protected)
+GET {{NutriScan_Api_HostAddress}}/api/auth/me
+Authorization: Bearer {{token}}
+
+### Forgot password (neutral response)
+POST {{NutriScan_Api_HostAddress}}/api/auth/forgot-password
+Content-Type: application/json
+
+{
+  "email": "test@nutriscan.local"
+}
