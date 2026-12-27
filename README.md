@@ -27,7 +27,7 @@ Mobile application for scanning and analyzing food products with a **determinist
 | **Database Schema (MySQL 8.4)** | ✅ Done | 10 domain models matching Figure 2, `AppDbContext`, native JSON columns, `InitialCreate` migration applied & verified in MySQL Workbench |
 | **FR01 — Auth Backend + Swagger UI** | ✅ Done | JWT auth, PBKDF2 password hashing, `register`, `login`, `forgot-password`, `me`, `profile`, `password`, `account`, `/api/health`, Swagger UI at `/swagger` — **tested end-to-end against MySQL** |
 | **Mobile Navigation & 15 Screen Skeletons** | ✅ Done | React Navigation v7 (AuthStack + Bottom Tabs + MainStack), `AsyncStorage`, `expo-camera` config, theme tokens, responsive helpers, `AuthContext` wired to FR01 backend, all 15 screens mapped to Figure 3 — **Android bundle verified** |
-| **FR04–FR06 — Scan, Product Sheet & Score** | ⏳ Planned | Open Food Facts proxy, deterministic `CalculateurScore`, barcode scanner, manual fallback |
+| **FR04–FR06 — Scan, Product Sheet & Score** | ⏳ Next | Open Food Facts proxy, deterministic `CalculateurScore`, barcode scanner, manual fallback |
 | **FR11 — History & Offline Cache** | ⏳ Planned | Save scans to MySQL + `AsyncStorage`, searchable offline history |
 | **FR02 / FR13 — Preferences & Profile** | ⏳ Planned | Language (`fr`/`en`/`ar`), diet, allergens, clear cache, delete account |
 | **FR07–FR08 — Gemini AI Analysis & Chatbot** | ⏳ Planned | Grounded JSON analysis, product-aware chatbot, server-side caching (`gemini-3.5-flash-lite`) |
@@ -46,6 +46,11 @@ Mobile application for scanning and analyzing food products with a **determinist
   - `DELETE /account` *(JWT protected)* — deletes user and cascades related data.
 - **Database (`nutriscan`):** 10 tables live in MySQL 8.4 — `utilisateurs`, `preferences_utilisateurs`, `produits`, `valeurs_nutritionnelles` *(nullable values so missing data stays `NULL`, never `0`)*, `analyses_nutritionnelles`, `analyses_ia`, `historique_scans`, `favoris`, `sessions_chat`, `messages_chat`.
 - **Interactive testing:** Swagger UI available at `http://localhost:5080/swagger` with a **Bearer JWT `Authorize` button**.
+- **Mobile app (Expo Go, pure JavaScript):**
+  - Full React Navigation v7 structure (`AuthStack` + 5-tab bar + pushed stack screens) with **all 15 screens** mapped to Figure 3.
+  - `AuthContext` + `AsyncStorage` + centralized API client (timeout, offline notice, `401` session-expiry redirect).
+  - **Working live with the backend:** `Splash`, `Login`, `Register`, `ForgotPassword`, `Dashboard`, and `ProfileSettings` (edit profile, first-login banner, clear cache, logout, delete account, Open Food Facts ODbL credit).
+  - **Styled navigable placeholders (Phases 2–4):** `Scanner`, `ProductDetail`, `NutritionalAnalysis`, `AiAnalysis`, `Alternatives`, `Comparison`, `Chatbot`, `History`, `Favorites`.
 
 ---
 
@@ -93,14 +98,14 @@ NutriScan/
 │   └── Services/         # ServiceAuthentification, ...
 ├── mobile/               # React Native + Expo SDK 58 (JavaScript)
 │   └── src/
-│       ├── api/          # REST client & endpoints
-│       ├── components/   # Reusable UI components
-│       ├── context/      # Auth, Preferences & Product contexts
-│       ├── navigation/   # Auth stack & main navigation
-│       ├── screens/      # All 15 screens
-│       ├── storage/      # AsyncStorage helpers
-│       ├── theme/        # Colors, spacing & typography
-│       └── utils/        # Responsive scaling & helpers
+│       ├── api/          # client.js, authApi.js
+│       ├── components/   # ScreenContainer, PrimaryButton, FormInput, Card, Badge, ...
+│       ├── context/      # AuthContext.js
+│       ├── navigation/   # RootNavigator.js (AuthStack + MainTabs + MainStack)
+│       ├── screens/      # All 15 screens (index.js barrel)
+│       ├── storage/      # storage.js (AsyncStorage helpers)
+│       ├── theme/        # index.js (colors, spacing, typography, score palette)
+│       └── utils/        # responsive.js, validators.js
 ├── docs/                 # Architecture, screens map, scoring draft, notes
 ├── implementation_plan.md
 ├── .editorconfig
@@ -149,21 +154,23 @@ dotnet ef database update
 cd backend
 dotnet run
 ```
+*(When testing from your phone over Wi-Fi, run `dotnet run --urls "http://0.0.0.0:5080"` instead so the phone can reach the API.)*
+
 Open **`http://localhost:5080/swagger`** in your browser to test all endpoints interactively:
 1. Run `GET /api/Health` → expect `200` and `"database": "connected"`.
 2. Run `POST /api/Auth/register` → copy the returned `token`.
 3. Click **`Authorize`** (top right) → paste the token (no `Bearer ` prefix).
 4. Run `GET /api/Auth/me` → expect `200` with your profile.
 
-### 5. Run the Mobile App
+### 5. Run the Mobile App (Expo Go)
 ```powershell
 cd mobile
 Copy-Item .env.example .env
-# Edit .env and set EXPO_PUBLIC_API_URL to your PC's Wi-Fi IP (not localhost)
+# Edit .env and set EXPO_PUBLIC_API_URL to your PC's Wi-Fi IP (find it with `ipconfig`, not localhost)
 npm install
 npx expo start
 ```
-Scan the QR code with **Expo Go** on the same Wi-Fi network.
+Scan the QR code with **Expo Go** on the same Wi-Fi network. *(Allow Windows Firewall access on your private network if prompted.)*
 
 ---
 
