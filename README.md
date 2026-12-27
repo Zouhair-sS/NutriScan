@@ -3,7 +3,7 @@
 Mobile application for scanning and analyzing food products with a **deterministic 0–100 nutritional score** and a **grounded Gemini AI assistant**.
 
 > **Module:** Mobile Development (React Native) — EMSI Casablanca (IIR, 2026–2027)  
-> **Team:** Zouhair Khayour ** & Ismail Hanin **
+> **Team:** Zouhair Khayour & Ismail Hanin
 
 ---
 
